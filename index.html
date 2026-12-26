@@ -22,20 +22,19 @@
                 <span class="text-2xl font-bold text-emerald-700 tracking-wide">Crea Tu Lista</span>
             </div>
 
-            <!-- ZONA IZQUIERDA ALTERNATIVA: Buscador Expandido en Móvil (Oculto por defecto) -->
             <!-- ZONA IZQUIERDA ALTERNATIVA: Buscador Expandido en Móvil -->
             <div id="header-buscador-expandido" class="hidden flex-1 mr-4">
                 <div class="relative w-full flex items-center">
                     <input id="input-buscador-movil" type="text" placeholder="Buscar productos..." class="bg-gray-100 text-sm rounded-full pl-4 pr-10 py-2 w-full focus:outline-none focus:ring-2 focus:ring-emerald-500">
                     
                     <!-- Botón para cerrar la búsqueda alineado perfectamente al centro -->
-                    <button id="btn-cerrar-buscador-movil" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 focus:outline-none p-1">
+                    <button id="btn-cerrar-buscador-movil" type="button" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 focus:outline-none p-1">
                         <i class="fa-solid fa-xmark text-lg"></i>
                     </button>
                 </div>
             </div>
 
-            <!-- Menú de Navegación (Escritorio - sin cambios) -->
+            <!-- Menú de Navegación (Escritorio) -->
             <nav id="menu-escritorio" class="hidden md:flex items-center space-x-6 text-sm font-medium text-gray-600">
                 <a href="index.html" class="text-emerald-700 font-semibold nav-item" data-categoria="Inicio">Inicio</a>
                 <a href="#" class="hover:text-emerald-600 transition nav-item" data-categoria="Útiles">Útiles</a>
@@ -55,24 +54,24 @@
                 </div>
 
                 <!-- Botón Lupa para Móviles (Oculta el logo y despliega la barra) -->
-                <button id="btn-toggle-buscador-movil" class="lg:hidden text-gray-700 p-2 rounded-full hover:bg-gray-100 transition focus:outline-none">
+                <button id="btn-toggle-buscador-movil" type="button" class="lg:hidden text-gray-700 p-2 rounded-full hover:bg-gray-100 transition focus:outline-none">
                     <i class="fa-solid fa-magnifying-glass text-lg"></i>
                 </button>
 
                 <!-- Botón Carrito con Contador -->
-                <button id="btn-carrito" onclick="toggleCarritoModal(true)" class="relative bg-emerald-700 text-white p-2.5 rounded-full hover:bg-emerald-800 transition cursor-pointer">
+                <button id="btn-carrito" type="button" onclick="toggleCarritoModal(true)" class="relative bg-emerald-700 text-white p-2.5 rounded-full hover:bg-emerald-800 transition cursor-pointer">
                     <i class="fa-solid fa-cart-shopping"></i>
                     <span id="cart-count" class="absolute -top-1 -right-1 bg-red-500 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center font-bold">0</span>
                 </button>
 
                 <!-- Botón Menú Hamburguesa (Móvil) -->
-                <button id="menu-movil-btn" class="md:hidden text-gray-700 text-xl focus:outline-none">
+                <button id="menu-movil-btn" type="button" class="md:hidden text-gray-700 text-xl focus:outline-none">
                     <i class="fa-solid fa-bars"></i>
                 </button>
             </div>
         </div>
 
-        <!-- Menú desplegable para Celular (sin cambios) -->
+        <!-- Menú desplegable para Celular -->
         <div id="menu-movil" class="hidden md:hidden bg-white border-t px-4 pt-2 pb-4 space-y-2">
             <a href="index.html" class="block py-2 text-emerald-700 font-semibold nav-item-movil" data-categoria="Inicio">Inicio</a>
             <a href="#" class="block py-2 text-gray-600 nav-item-movil" data-categoria="Útiles">Útiles</a>
@@ -165,7 +164,7 @@
                         <i class="fa-solid fa-cart-shopping text-lg"></i>
                         <h2 class="text-lg font-bold">Tu Lista de Productos</h2>
                     </div>
-                    <button onclick="toggleCarritoModal(false)" class="text-white hover:text-gray-200 text-xl focus:outline-none">
+                    <button type="button" onclick="toggleCarritoModal(false)" class="text-white hover:text-gray-200 text-xl focus:outline-none">
                         <i class="fa-solid fa-xmark"></i>
                     </button>
                 </div>
@@ -181,11 +180,11 @@
                         <span class="text-base font-semibold text-gray-600">Total estimado:</span>
                         <span id="cart-total" class="text-2xl font-bold text-emerald-700">S/ 0.00</span>
                     </div>
-                    <button onclick="enviarPedidoWhatsApp()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-medium py-3 px-4 rounded-xl shadow-md transition flex items-center justify-center space-x-2 cursor-pointer">
+                    <button type="button" onclick="enviarPedidoWhatsApp()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-medium py-3 px-4 rounded-xl shadow-md transition flex items-center justify-center space-x-2 cursor-pointer">
                         <i class="fa-brands fa-whatsapp text-xl"></i>
                         <span>Enviar pedido por WhatsApp</span>
                     </button>
-                    <button onclick="generarPDFCotizacion('Cliente General')" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-4 rounded-xl shadow-md transition flex items-center justify-center space-x-2 cursor-pointer mt-2">
+                    <button type="button" onclick="generarPDFCotizacion('Cliente General')" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-4 rounded-xl shadow-md transition flex items-center justify-center space-x-2 cursor-pointer mt-2">
                         <i class="fa-solid fa-file-pdf text-xl"></i>
                         <span>Descargar Cotización (PDF)</span>
                     </button>
@@ -200,7 +199,6 @@
         let todosLosProductos = [];
         
         // --- PERSISTENCIA DEL CARRITO ---
-        // Al iniciar, intentamos recuperar el carrito guardado en el navegador
         let carrito = JSON.parse(localStorage.getItem('carrito_compras')) || [];
 
         const mapaCategorias = {
@@ -255,7 +253,6 @@
                 renderizarProductos(todosLosProductos);
                 history.replaceState({ vista: 'inicio' }, '');
                 
-                // Actualizamos el contador visual apenas cargue la página con los datos guardados
                 actualizarContadorCarrito();
             } catch (error) {
                 console.error("Error al cargar productos:", error);
@@ -462,7 +459,7 @@
                             <button type="button" id="btn-mas-${sku}-${index}" class="w-8 h-full flex items-center justify-center text-gray-600 hover:bg-gray-100 hover:text-emerald-700 rounded-r-lg">+</button>
                         </div>
                         
-                        <button id="${btnAgregarId}" 
+                        <button type="button" id="${btnAgregarId}" 
                                 ${deshabilitarBoton}
                                 class="${claseBoton}">
                             ${textoBoton}
@@ -664,7 +661,6 @@
             const contadorEl = document.getElementById('cart-count');
             if(contadorEl) contadorEl.innerText = totalItems;
             
-            // Cada vez que se actualiza el carrito, guardamos en el localStorage del navegador
             localStorage.setItem('carrito_compras', JSON.stringify(carrito));
             
             renderizarItemsCarrito();
@@ -713,15 +709,15 @@
                             <h4 class="text-sm font-semibold text-gray-800">${item.nombre}</h4>
                             <p class="text-xs text-gray-500 mt-0.5">Color: <span class="font-medium text-gray-700">${item.color}</span></p>
                         </div>
-                        <button onclick="eliminarDelCarrito(${index})" class="text-gray-400 hover:text-red-500 transition text-sm">
+                        <button type="button" onclick="eliminarDelCarrito(${index})" class="text-gray-400 hover:text-red-500 transition text-sm">
                             <i class="fa-solid fa-trash-can"></i>
                         </button>
                     </div>
                     <div class="flex justify-between items-center mt-2">
                         <div class="flex items-center border rounded-lg h-8 w-20">
-                            <button onclick="cambiarCantidadItem(${index}, -1)" class="w-6 h-full flex items-center justify-center text-gray-600 hover:bg-gray-100 rounded-l-lg">-</button>
+                            <button type="button" onclick="cambiarCantidadItem(${index}, -1)" class="w-6 h-full flex items-center justify-center text-gray-600 hover:bg-gray-100 rounded-l-lg">-</button>
                             <span class="w-8 h-full flex items-center justify-center text-xs font-semibold">${item.cantidad}</span>
-                            <button onclick="cambiarCantidadItem(${index}, 1)" class="w-6 h-full flex items-center justify-center text-gray-600 hover:bg-gray-100 rounded-r-lg">+</button>
+                            <button type="button" onclick="cambiarCantidadItem(${index}, 1)" class="w-6 h-full flex items-center justify-center text-gray-600 hover:bg-gray-100 rounded-r-lg">+</button>
                         </div>
                         <span class="text-sm font-bold text-gray-900">S/ ${subtotal.toFixed(2)}</span>
                     </div>
@@ -828,173 +824,124 @@
             return mapaColores[normalizado] ? `background-color: ${mapaColores[normalizado]}; border: 1px solid #d1d5db;` : "background-color: #9ca3af; border: 1px solid #d1d5db;";
         }
 
-        document.addEventListener("DOMContentLoaded", () => {
-            const inputBuscadorEscritorio = document.getElementById("input-buscador");
-            const inputBuscadorMovil = document.getElementById("input-buscador-movil");
-            const btnToggleBuscadorMovil = document.getElementById("btn-toggle-buscador-movil");
-            const contenedorBuscadorMovil = document.getElementById("header-buscador-expandido");
-        
-            let yaSeDesplazo = false;
-        
-            if (btnToggleBuscadorMovil && contenedorBuscadorMovil) {
-                btnToggleBuscadorMovil.addEventListener("click", () => {
-                    contenedorBuscadorMovil.classList.toggle("hidden");
-                    if (!contenedorBuscadorMovil.classList.contains("hidden") && inputBuscadorMovil) {
-                        inputBuscadorMovil.focus();
-                    }
-                });
+        // --- BUSCADOR UNIFICADO (ESCRITORIO Y MÓVIL) ---
+        function normalizarTexto(texto) {
+            if (!texto) return "";
+            return texto
+                .toLowerCase()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "");
+        }
+
+        function ejecutarBusqueda(termino) {
+            const textoBusqueda = normalizarTexto(termino || "").trim();
+            if (!Array.isArray(todosLosProductos)) return;
+
+            if (!textoBusqueda) {
+                renderizarProductos(todosLosProductos);
+                return;
             }
-        
-            [inputBuscadorEscritorio, inputBuscadorMovil].forEach(input => {
-                if (!input) return;
-        
-                input.addEventListener("input", (e) => {
-                    const texto = e.target.value;
-                    ejecutarBusqueda(texto);
-        
-                    const esCelular = window.innerWidth < 768;
-        
-                    if (!esCelular && texto.trim().length > 0) {
-                        enfocarResultados();
-                    }
-        
-                    if (texto.trim().length === 0) {
-                        yaSeDesplazo = false;
-                    }
-                });
-        
-                input.addEventListener("keydown", (e) => {
-                    if (e.key === "Enter") {
-                        ejecutarBusqueda(e.target.value);
-                        input.blur(); 
-                        enfocarResultados(); 
-                    }
-                });
-            });
-        
-            function normalizarTexto(texto) {
-                if (!texto) return "";
-                return texto
-                    .toLowerCase()
-                    .normalize("NFD")
-                    .replace(/[\u0300-\u036f]/g, ""); 
-            }
-        
-            function ejecutarBusqueda(termino) {
-                const textoCrudo = termino || "";
-                const textoBusqueda = normalizarTexto(textoCrudo).trim();
-                
-                if (!Array.isArray(todosLosProductos)) return;
-        
-                if (!textoBusqueda) {
-                    if (typeof renderizarProductos === "function") {
-                        renderizarProductos(todosLosProductos);
-                    }
-                    return;
-                }
-        
-                const palabrasBusqueda = textoBusqueda.split(/\s+/);
-        
-                const productosConPuntuacion = todosLosProductos.map(producto => {
+
+            const palabrasBusqueda = textoBusqueda.split(/\s+/);
+
+            const resultadosOrdenados = todosLosProductos
+                .map(producto => {
                     const nombre = normalizarTexto(producto.nombre || "");
                     const marca = normalizarTexto(producto.marca || "");
                     const descripcion = normalizarTexto(producto.descripcion_corta || "");
                     const etiqueta = normalizarTexto(producto.etiqueta || "");
-                    const palabrasClave = Array.isArray(producto.palabras_clave) 
-                        ? normalizarTexto(producto.palabras_clave.join(" ")) 
+                    const palabrasClave = Array.isArray(producto.palabras_clave)
+                        ? normalizarTexto(producto.palabras_clave.join(" "))
                         : "";
-        
+
                     let puntaje = 0;
                     let coincide = false;
-        
+
                     palabrasBusqueda.forEach(palabra => {
                         if (!palabra) return;
-        
-                        let palabraCoincideLocal = false;
-        
-                        if (nombre === palabra) {
-                            puntaje += 100;
-                            palabraCoincideLocal = true;
-                        } else if (nombre.startsWith(palabra)) {
-                            puntaje += 50;
-                            palabraCoincideLocal = true;
-                        } else if (nombre.includes(palabra)) {
-                            puntaje += 25;
-                            palabraCoincideLocal = true;
-                        }
-                        
-                        if (marca.includes(palabra)) {
-                            puntaje += 15;
-                            palabraCoincideLocal = true;
-                        }
-                        if (etiqueta.includes(palabra)) {
-                            puntaje += 10;
-                            palabraCoincideLocal = true;
-                        }
+                        let local = false;
+
+                        if (nombre === palabra) { puntaje += 100; local = true; }
+                        else if (nombre.startsWith(palabra)) { puntaje += 50; local = true; }
+                        else if (nombre.includes(palabra)) { puntaje += 25; local = true; }
+
+                        if (marca.includes(palabra)) { puntaje += 15; local = true; }
+                        if (etiqueta.includes(palabra)) { puntaje += 10; local = true; }
                         if (palabrasClave.includes(palabra) || descripcion.includes(palabra)) {
                             puntaje += 5;
-                            palabraCoincideLocal = true;
+                            local = true;
                         }
-        
-                        if (palabraCoincideLocal) {
-                            coincide = true;
-                        }
+                        if (local) coincide = true;
                     });
-        
+
                     return { producto, puntaje, coincide };
-                });
-        
-                const resultadosOrdenados = productosConPuntuacion
-                    .filter(item => item.coincide)
-                    .sort((a, b) => b.puntaje - a.puntaje)
-                    .map(item => item.producto);
-        
-                if (typeof renderizarProductos === "function") {
-                    renderizarProductos(resultadosOrdenados);
-                }
-            }
-        
-            function enfocarResultados() {
-                const seccionResultados = document.getElementById("grid-productos"); 
-                if (seccionResultados) {
-                    const posicionElemento = seccionResultados.getBoundingClientRect().top + window.pageYOffset;
-                    const esCelular = window.innerWidth < 768;
-                    const offset = esCelular ? 90 : 400; 
-                    
-                    window.scrollTo({
-                        top: posicionElemento - offset,
-                        behavior: "smooth"
-                    });
-                }
-            }
-        });
+                })
+                .filter(item => item.coincide)
+                .sort((a, b) => b.puntaje - a.puntaje)
+                .map(item => item.producto);
+
+            renderizarProductos(resultadosOrdenados);
+        }
+
+        function enfocarResultados() {
+            const seccionResultados = document.getElementById("grid-productos");
+            if (!seccionResultados) return;
+            const posicionElemento = seccionResultados.getBoundingClientRect().top + window.pageYOffset;
+            const esCelular = window.innerWidth < 768;
+            const offset = esCelular ? 90 : 400;
+
+            window.scrollTo({
+                top: posicionElemento - offset,
+                behavior: "smooth"
+            });
+        }
 
         const headerLogo = document.getElementById("header-logo");
         const headerBuscadorExpandido = document.getElementById("header-buscador-expandido");
         const btnToggleBuscadorMovil = document.getElementById("btn-toggle-buscador-movil");
         const btnCerrarBuscadorMovil = document.getElementById("btn-cerrar-buscador-movil");
         const inputBuscadorMovil = document.getElementById("input-buscador-movil");
-    
-        if (btnToggleBuscadorMovil) {
-            btnToggleBuscadorMovil.addEventListener("click", () => {
-                headerLogo.classList.add("hidden");
-                headerBuscadorExpandido.classList.remove("hidden");
-                headerBuscadorExpandido.classList.add("flex");
-                if (inputBuscadorMovil) {
-                    inputBuscadorMovil.focus();
+        const inputBuscadorEscritorio = document.getElementById("input-buscador");
+
+        function abrirBuscadorMovil() {
+            if (!headerBuscadorExpandido || !inputBuscadorMovil) return;
+            headerLogo?.classList.add("hidden");
+            headerBuscadorExpandido.classList.remove("hidden");
+            headerBuscadorExpandido.classList.add("flex");
+            inputBuscadorMovil.focus({ preventScroll: true });
+        }
+
+        function cerrarBuscadorMovil() {
+            headerBuscadorExpandido?.classList.remove("flex");
+            headerBuscadorExpandido?.classList.add("hidden");
+            headerLogo?.classList.remove("hidden");
+            if (inputBuscadorMovil) inputBuscadorMovil.value = "";
+            ejecutarBusqueda("");
+        }
+
+        btnToggleBuscadorMovil?.addEventListener("click", abrirBuscadorMovil);
+        btnCerrarBuscadorMovil?.addEventListener("click", cerrarBuscadorMovil);
+
+        [inputBuscadorEscritorio, inputBuscadorMovil].forEach(input => {
+            if (!input) return;
+
+            input.addEventListener("input", (e) => {
+                const texto = e.target.value;
+                ejecutarBusqueda(texto);
+                if (window.innerWidth >= 768 && texto.trim().length > 0) {
+                    enfocarResultados();
                 }
             });
-        }
-    
-        function cerrarBuscadorMovil() {
-            headerBuscadorExpandido.classList.remove("flex");
-            headerBuscadorExpandido.classList.add("hidden");
-            headerLogo.classList.remove("hidden");
-            if (inputBuscadorMovil) {
-                inputBuscadorMovil.value = "";
-            }
-            ejecutarBusqueda(""); 
-        }
+
+            input.addEventListener("keydown", (e) => {
+                if (e.key === "Enter") {
+                    e.preventDefault();
+                    ejecutarBusqueda(e.target.value);
+                    input.blur();
+                    enfocarResultados();
+                }
+            });
+        });
 
         function generarPDFCotizacion(nombreCliente = "Cliente General") {
             const { jsPDF } = window.jspdf;
@@ -1072,10 +1019,6 @@
             });
         
             doc.save(`Cotizacion_${codigoUnico}.pdf`);
-        }
-    
-        if (btnCerrarBuscadorMovil) {
-            btnCerrarBuscadorMovil.addEventListener("click", cerrarBuscadorMovil);
         }
         
         // Carga inicial del catálogo
